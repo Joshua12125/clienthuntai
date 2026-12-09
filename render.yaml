@@ -16,7 +16,7 @@ services:
       - key: LOG_LEVEL
         value: info
       - key: PUBLIC_MCP_URL
-        value: https://mcp.clienthuntai.work/mcp
+        value: https://clienthunt-ai.onrender.com/mcp   # change to https://mcp.clienthuntai.work/mcp once the domain is live
       - key: ALLOWED_HOSTS
         value: mcp.clienthuntai.work,clienthuntai.work,clienthunt-ai.onrender.com
       - key: AUTH_MODE
@@ -32,11 +32,11 @@ services:
       - key: SERVE_LEGAL_PAGES
         value: "true"
       - key: DOCS_URL
-        value: https://clienthuntai.work/docs
+        value: https://clienthunt-ai.onrender.com/docs
       - key: PLANS_INFO_URL
-        value: https://clienthuntai.work/docs
+        value: https://clienthunt-ai.onrender.com/docs
       - key: CRAWLER_USER_AGENT
-        value: ClientHuntBot/1.0 (+https://clienthuntai.work/support)
+        value: ClientHuntBot/1.0 (+https://clienthunt-ai.onrender.com/support)
       - key: JOB_SEARCH_PROVIDERS
         value: himalayas,remoteok,jobicy
       - key: SUPABASE_URL

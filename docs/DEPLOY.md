@@ -8,6 +8,12 @@ Never paste keys into chat, GitHub or any file in the repo. They only go into th
 
 ---
 
+## No domain yet?
+
+Start on Render's free address `https://clienthunt-ai.onrender.com` (the blueprint uses it by default). Everywhere this guide says `mcp.clienthuntai.work`, use `clienthunt-ai.onrender.com` instead. When you buy the domain, do section 3, then change `PUBLIC_MCP_URL`, `DOCS_URL` and `PLANS_INFO_URL` on Render and the Site URL and redirect URLs in Supabase.
+
+If Render gives your service a different address (because the name is taken), use that address and update `PUBLIC_MCP_URL` and `ALLOWED_HOSTS` to match.
+
 ## 1. Supabase project
 
 1. supabase.com → New project. Name `clienthunt-ai`, region **Frankfurt (eu-central-1)** to sit next to Render. Save the database password in a password manager.
