@@ -1,0 +1,50 @@
+{
+  "_note": "Answers for the Claude developer portal (claude.ai/directory/manage → Submit new → MCP connector). Limits from claude.com/docs/connectors/building/submission.",
+  "connection": {
+    "serverUrl": "https://mcp.clienthunt.example/mcp",
+    "usersConnectTo": "Universal URL"
+  },
+  "listing": {
+    "name": "ClientHunt AI",
+    "oneLiner": "Find and qualify potential clients: research business websites for sourced opportunities, find public contact routes, score prospects and prepare outreach drafts.",
+    "description": "ClientHunt AI helps freelancers — web designers and developers, Shopify and eCommerce specialists, SEO, social media and digital marketers, automation specialists and designers — find and qualify potential clients without leaving Claude.\n\nSave a business as a prospect and ask Claude to research its public website. ClientHunt reports concrete, observable opportunities, such as no HTTPS, no mobile viewport, a missing meta description, no analytics or an outdated copyright year, and links every finding to the page it came from.\n\nClientHunt finds the contact routes a business publishes on its own website (role-based email addresses, phone numbers, contact forms and social profiles), checks whether an email domain accepts mail, and scores each prospect against your services with a fully explained breakdown.\n\nWhen you're ready to reach out, ClientHunt prepares a brief built only from sourced facts so Claude can draft a short, personalised message for you to review. ClientHunt never sends messages. Log replies and meetings, keep your prospect list organised, export it to CSV and delete prospects at any time.\n\nClientHunt reads only public pages, respects robots.txt and leaves out personal email addresses by default.",
+    "categories": ["[CHOOSE 1-5 IN PORTAL, e.g. Contacts & leads, Department: Marketing, Sales]"],
+    "documentationUrl": "https://clienthunt.example/docs",
+    "privacyPolicyUrl": "https://clienthunt.example/privacy",
+    "supportContact": "support@clienthunt.example",
+    "icon": "assets/logo.png",
+    "slug": "clienthunt-ai"
+  },
+  "useCases": {
+    "primary": [
+      "Research a potential client's website and list evidence-backed improvement opportunities",
+      "Find the public contact routes a business publishes and check its email domain",
+      "Score and rank saved prospects against the freelancer's services",
+      "Prepare a personalised outreach draft from sourced facts, for the user to review and send",
+      "Track outreach activity and export the prospect list to CSV"
+    ],
+    "prerequisites": "A ClientHunt account (sign in during connection). Some features and monthly allowances depend on the account's plan.",
+    "dataAccess": "Reads and writes: reads public business websites; reads and writes the user's own ClientHunt prospects, drafts and activity."
+  },
+  "company": {
+    "name": "[COMPANY LEGAL NAME]",
+    "website": "https://clienthunt.example",
+    "primaryContact": "[NAME, EMAIL]"
+  },
+  "authentication": {
+    "requirement": "Always required",
+    "method": "OAuth sign-in. Claude registers via [DCR or CIMD, depending on the chosen authorization server]. Redirect URIs to allow: https://claude.ai/api/mcp/auth_callback and loopback http://localhost/callback, http://127.0.0.1/callback on any port (Claude Code)."
+  },
+  "dataHandling": {
+    "apiOwnership": "Own service. Website research is done by ClientHunt's own crawler on public pages. [If business/job search providers are added: proxied with the provider's written permission for redistribution.]",
+    "personalHealthData": false,
+    "sponsoredContent": false
+  },
+  "testAndLaunch": "See submission/REVIEWER_ACCOUNT.md. Reviewer account is pre-populated with the Riverside Bakery demo prospect (https://demo.clienthunt.example). Sign in with the credentials entered in the portal; no MFA. Example prompts: see submission/TEST_PLAN.md.",
+  "examplePrompts": [
+    "Save Riverside Bakery (https://demo.clienthunt.example) as a prospect and check its website for improvement opportunities.",
+    "Find public contact details for my Riverside Bakery prospect.",
+    "Score Riverside Bakery for my web design and SEO services.",
+    "Draft a short email to Riverside Bakery offering a free website review. I'm Sam, a web designer."
+  ]
+}

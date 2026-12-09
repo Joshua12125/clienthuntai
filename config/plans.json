@@ -1,0 +1,99 @@
+{
+  "$comment": "Single source of truth for ClientHunt plans: prices, entitlements and limits. Prices are USD decimal strings. Annual price = monthly x 12, minus annualDiscountPercent. After changing a price, run `npm run billing:sync -- --apply` so Bachs products match.",
+  "currency": "USD",
+  "annualDiscountPercent": 10,
+  "billing": {
+    "pastDueGraceDays": 7,
+    "renewalLeewayHours": 24
+  },
+  "plans": {
+    "free": {
+      "name": "Free",
+      "rank": 0,
+      "monthlyPrice": "0.00",
+      "features": [
+        "business_discovery",
+        "job_discovery",
+        "website_research",
+        "pain_point_analysis",
+        "opportunity_scoring",
+        "outreach_generation",
+        "outreach_tracking",
+        "prospect_management",
+        "csv_export"
+      ],
+      "monthlyLimits": {
+        "searches": 10,
+        "research_runs": 5,
+        "contact_lookups": 0,
+        "contact_verifications": 0,
+        "outreach_drafts": 5,
+        "exports": 2
+      },
+      "maxSavedProspects": 25,
+      "maxResultsPerSearch": 10,
+      "maxExportRows": 25
+    },
+    "pro": {
+      "name": "Pro",
+      "rank": 1,
+      "monthlyPrice": "5.00",
+      "features": [
+        "business_discovery",
+        "job_discovery",
+        "website_research",
+        "deep_research",
+        "pain_point_analysis",
+        "contact_discovery",
+        "contact_verification",
+        "opportunity_scoring",
+        "outreach_generation",
+        "outreach_tracking",
+        "prospect_management",
+        "csv_export"
+      ],
+      "monthlyLimits": {
+        "searches": 150,
+        "research_runs": 100,
+        "contact_lookups": 100,
+        "contact_verifications": 250,
+        "outreach_drafts": 200,
+        "exports": 20
+      },
+      "maxSavedProspects": 1000,
+      "maxResultsPerSearch": 25,
+      "maxExportRows": 1000
+    },
+    "premium": {
+      "name": "Premium",
+      "rank": 2,
+      "monthlyPrice": "15.00",
+      "features": [
+        "business_discovery",
+        "job_discovery",
+        "async_opportunity_search",
+        "website_research",
+        "deep_research",
+        "pain_point_analysis",
+        "contact_discovery",
+        "contact_verification",
+        "opportunity_scoring",
+        "outreach_generation",
+        "outreach_tracking",
+        "prospect_management",
+        "csv_export"
+      ],
+      "monthlyLimits": {
+        "searches": 500,
+        "research_runs": 400,
+        "contact_lookups": 400,
+        "contact_verifications": 1000,
+        "outreach_drafts": 1000,
+        "exports": 100
+      },
+      "maxSavedProspects": 10000,
+      "maxResultsPerSearch": 50,
+      "maxExportRows": 10000
+    }
+  }
+}

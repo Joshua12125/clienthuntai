@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "clienthunt": {
+      "type": "streamable-http",
+      "url": "https://mcp.clienthunt.example/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://auth.clienthunt.example/oauth/authorize",
+            "tokenUrl": "https://auth.clienthunt.example/oauth/token",
+            "client": {
+              "mode": "dcr",
+              "registrationUrl": "https://auth.clienthunt.example/oauth/clients/register"
+            },
+            "resource": "https://mcp.clienthunt.example/mcp"
+          }
+        }
+      }
+    }
+  }
+}

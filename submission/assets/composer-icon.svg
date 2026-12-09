@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- ClientHunt AI placeholder mark: magnifier with a rising spark. Original artwork; replace with final brand design. -->
+  <rect width="512" height="512" rx="112" fill="#0F766E"/>
+  <circle cx="226" cy="226" r="116" fill="none" stroke="#FFFFFF" stroke-width="40"/>
+  <line x1="310" y1="310" x2="402" y2="402" stroke="#FFFFFF" stroke-width="48" stroke-linecap="round"/>
+  <path d="M226 160 L244 208 L292 226 L244 244 L226 292 L208 244 L160 226 L208 208 Z" fill="#5EEAD4"/>
+</svg>

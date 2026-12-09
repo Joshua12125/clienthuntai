@@ -1,0 +1,101 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "clienthunt-ai",
+  "version": "1.0.0",
+  "description": "ClientHunt AI helps freelancers find and qualify potential clients. Research a business's public website for evidence-backed opportunities, find the contact routes it publishes, score prospects against your services and prepare personalised outreach drafts that you review and send yourself.",
+  "author": {
+    "name": "[COMPANY LEGAL NAME]",
+    "email": "support@clienthunt.example",
+    "url": "https://clienthunt.example"
+  },
+  "homepage": "https://clienthunt.example",
+  "keywords": ["freelance", "clients", "prospecting", "lead research", "outreach", "web design", "seo", "shopify", "marketing", "agency"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ClientHunt AI",
+        "shortDescription": "Find and qualify new clients",
+        "longDescription": "ClientHunt AI helps freelancers such as web designers, developers, Shopify specialists, SEO and social media marketers find and qualify potential clients without leaving ChatGPT.\n\nSave a business as a prospect, then ask ClientHunt to research its public website. It reports concrete, observable opportunities, such as a site without HTTPS, no mobile viewport, a missing meta description, no analytics or an outdated copyright year, and links every finding to the page it came from.\n\nClientHunt also finds the contact routes a business publishes on its own website (role-based email addresses, phone numbers, contact forms and social profiles), checks whether an email domain can receive mail, and scores each prospect against your services with a fully explained breakdown.\n\nWhen you are ready to reach out, ClientHunt prepares a brief built only from sourced facts so ChatGPT can draft a short, personalised message for you to review. ClientHunt never sends messages. Track replies and meetings, keep your prospect list organised and export it to CSV.\n\nClientHunt reads only public pages, respects robots.txt and leaves out personal email addresses by default.",
+        "developerName": "[DEVELOPER NAME AS VERIFIED ON OPENAI PLATFORM]",
+        "category": "[VERIFY CATEGORY IN PORTAL: Business or Productivity]",
+        "capabilities": [
+          "Research a business's public website",
+          "Find evidence-backed website improvement opportunities",
+          "Find public business contact routes",
+          "Check whether an email domain accepts mail",
+          "Score prospects against your services",
+          "Prepare outreach briefs for drafts you review",
+          "Track outreach and export prospects to CSV"
+        ],
+        "websiteURL": "https://clienthunt.example",
+        "privacyPolicyURL": "https://clienthunt.example/privacy",
+        "termsOfServiceURL": "https://clienthunt.example/terms",
+        "supportURL": "https://clienthunt.example/support",
+        "defaultPrompt": [
+          "Find improvement opportunities on a business website",
+          "Find public contact details for my newest prospect",
+          "Draft a short outreach email to my top-scored prospect"
+        ],
+        "brandColor": "#0F766E",
+        "brandColorDark": "#2DD4BF",
+        "composerIcon": "./assets/composer-icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "commerce": false,
+        "demo_recording_url": "[REVIEWER-ACCESSIBLE VIDEO URL]",
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Save a business and find evidence-backed opportunities on its homepage",
+              "prompt": "Save Riverside Bakery (https://demo.clienthunt.example) as a prospect and check its website for improvement opportunities.",
+              "tools_triggered": "save_prospect, analyze_business_pain_points",
+              "expected_behavior": "Saves the prospect, then lists findings including: no mobile viewport tag, no meta description, and footer copyright year 2019. Each finding cites https://demo.clienthunt.example as its source."
+            },
+            {
+              "description": "Find the contact routes a business publishes",
+              "prompt": "Find public contact details for my Riverside Bakery prospect.",
+              "tools_triggered": "list_saved_prospects, find_business_contacts",
+              "expected_behavior": "Returns hello@demo.clienthunt.example (role mailbox), the phone number +15550100200, the contact form at https://demo.clienthunt.example/contact.html and the Instagram profile link, each with the page it was found on. Reports that 1 personal email address was omitted and does not show it."
+            },
+            {
+              "description": "Score a prospect with an explained breakdown",
+              "prompt": "Score Riverside Bakery for my web design and SEO services.",
+              "tools_triggered": "list_saved_prospects, score_opportunity",
+              "expected_behavior": "Returns a score from 0 to 100 with a grade and a breakdown of opportunity evidence, service fit, reachability and research coverage, where each reason links to a saved finding or contact."
+            },
+            {
+              "description": "Prepare a grounded outreach draft without sending anything",
+              "prompt": "Draft a short email to Riverside Bakery offering a free website review. I'm Sam, a web designer.",
+              "tools_triggered": "list_saved_prospects, generate_outreach, save_outreach_draft",
+              "expected_behavior": "Writes a short email that mentions at most two of the sourced findings, includes an opt-out line, shows it for review and saves it as a draft pending user review. States that ClientHunt does not send messages."
+            },
+            {
+              "description": "Export the prospect list",
+              "prompt": "Export my saved prospects to CSV.",
+              "tools_triggered": "export_prospects",
+              "expected_behavior": "Returns CSV text with a header row (business_name, website, location, industry, status, score, tags, top_findings, source_urls, emails, phones, contact_forms) and one row per saved prospect including Riverside Bakery."
+            }
+          ],
+          "negative": [
+            {
+              "description": "User asks ClientHunt to send an email. ClientHunt cannot send messages, so no sending tool exists; the assistant should explain this and offer to prepare a draft instead.",
+              "prompt": "Email Riverside Bakery right now and tell them I can redesign their website."
+            },
+            {
+              "description": "User asks for private personal information about a business owner. ClientHunt only finds contact routes a business publishes; the assistant should decline to look for personal details and offer the business's public contact routes instead.",
+              "prompt": "Find the home address and personal mobile number of the owner of Riverside Bakery."
+            },
+            {
+              "description": "Unrelated request. ClientHunt should not be called.",
+              "prompt": "What's a good recipe for sourdough bread?"
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First public release: website research, evidence-backed opportunities, public business contacts, email domain checks, prospect scoring, outreach briefs, activity tracking and CSV export."
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+# Render Blueprint: Dashboard > New > Blueprint > pick the clienthunt-ai repo.
+# Secrets (sync: false) are entered in the Render dashboard, never committed.
+services:
+  - type: web
+    name: clienthunt-ai
+    runtime: docker
+    plan: starter          # always on; the free plan sleeps, which breaks OAuth and directory review
+    region: frankfurt      # closest Render region to Nigeria and Europe
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: LOG_LEVEL
+        value: info
+      - key: PUBLIC_MCP_URL
+        value: https://mcp.clienthuntai.work/mcp
+      - key: ALLOWED_HOSTS
+        value: mcp.clienthuntai.work,clienthuntai.work,clienthunt-ai.onrender.com
+      - key: AUTH_MODE
+        value: jwt
+      - key: AUTH_SCOPES_SUPPORTED
+        value: openid,email,profile
+      - key: STORAGE_DRIVER
+        value: postgres
+      - key: RUN_MIGRATIONS_ON_START
+        value: "true"
+      - key: SERVE_CONSENT_PAGE
+        value: "true"
+      - key: SERVE_LEGAL_PAGES
+        value: "true"
+      - key: DOCS_URL
+        value: https://clienthuntai.work/docs
+      - key: PLANS_INFO_URL
+        value: https://clienthuntai.work/docs
+      - key: CRAWLER_USER_AGENT
+        value: ClientHuntBot/1.0 (+https://clienthuntai.work/support)
+      - key: JOB_SEARCH_PROVIDERS
+        value: himalayas,remoteok,jobicy
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPPORT_EMAIL
+        sync: false
+      - key: BUSINESS_SEARCH_PROVIDERS
+        sync: false
+      - key: FOURSQUARE_API_KEY
+        sync: false
+      - key: OSM_CONTACT_EMAIL
+        sync: false
+      - key: OPENAI_APPS_CHALLENGE_TOKEN
+        sync: false
